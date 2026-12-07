@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-
+    // Inisialisasi ikon lucide jika tersedia
     if (window.lucide) {
         lucide.createIcons();
     }
 
+    // Smooth scroll untuk tombol di hero section
     const heroButtons = document.querySelectorAll("#home button");
     if (heroButtons[0]) {
         heroButtons[0].addEventListener("click", () => {
@@ -29,142 +30,121 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // TAB SWITCHER KALKULATOR (Hitung BMI | Estimasi Kalori | Asupan Air)
-    const tabButtons = document.querySelectorAll("#kalkulator > div:first-child button");
-    const panels = {
-        0: document.getElementById("bmi"),
-        1: document.getElementById("kalori"),
-        2: document.getElementById("asupan-air"),
-    };
+    const tabButtons = document.querySelectorAll(".calc-tab");
+    const panels = document.querySelectorAll(".calc-panel");
 
-    function setActiveTab(activeIndex) {
-        tabButtons.forEach((btn, idx) => {
-            if (idx === activeIndex) {
-                btn.className = "inline-flex items-center justify-center gap-2 bg-white text-slate-900 font-bold text-sm px-4 py-2.5 rounded-xl shadow-xs hover:text-[#0284C7] transition cursor-pointer";
-                panels[idx]?.classList.remove("hidden");
+    function setActiveTab(activeTab) {
+        const targetId = activeTab.dataset.tab;
+
+        tabButtons.forEach((btn) => {
+            if (btn === activeTab) {
+                btn.classList.add("active", "bg-white", "text-slate-900", "shadow-xs", "font-bold");
+                btn.classList.remove("text-slate-600", "font-semibold");
             } else {
-                btn.className = "inline-flex items-center justify-center gap-2 bg-transparent text-slate-600 font-semibold text-sm px-4 py-2.5 rounded-xl hover:bg-white/60 hover:text-slate-900 transition cursor-pointer";
-                panels[idx]?.classList.add("hidden");
+                btn.classList.remove("active", "bg-white", "text-slate-900", "shadow-xs", "font-bold");
+                btn.classList.add("text-slate-600", "font-semibold");
+            }
+        });
+
+        panels.forEach((panel) => {
+            if (panel.id === targetId) {
+                panel.classList.remove("hidden");
+            } else {
+                panel.classList.add("hidden");
             }
         });
     }
 
-    tabButtons.forEach((btn, idx) => {
-        btn.addEventListener("click", () => setActiveTab(idx));
+    tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setActiveTab(btn));
     });
-    setActiveTab(0);
 
-// KALKULATOR BMI (INDEKS MASSA TUBUH)
+    // =========================================================================
+    // 2. KALKULATOR BMI (INDEKS MASSA TUBUH)
+    // =========================================================================
     const bmiSection = document.getElementById("bmi");
     if (bmiSection) {
-        const bmiLeft = bmiSection.children[0];
-        const bmiRight = bmiSection.children[1];
-        const genderBtns = bmiLeft.querySelectorAll("button");
+        const genderBtns = bmiSection.querySelectorAll(".gender-btn");
+        const heightSlider = document.getElementById("bmi-height");
+        const weightSlider = document.getElementById("bmi-weight");
+        const ageSlider = document.getElementById("bmi-age");
 
-        let bmiGender = "male";
-        genderBtns.forEach((btn, idx) => {
+        genderBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
-                bmiGender = idx === 0 ? "male" : "female";
-                genderBtns.forEach((b, i) => {
-                    b.className = i === idx
-                        ? "inline-flex items-center justify-center gap-2 bg-[#0284C7] text-white font-semibold text-sm px-4 py-3 rounded-xl shadow-xs hover:bg-[#0369A1] transition cursor-pointer"
-                        : "inline-flex items-center justify-center gap-2 bg-white text-slate-700 font-semibold text-sm border border-slate-200 px-4 py-3 rounded-xl hover:bg-slate-50 transition cursor-pointer";
+                genderBtns.forEach((b) => {
+                    b.className = "gender-btn bg-white text-slate-700 border border-slate-200 font-semibold py-3 rounded-xl hover:bg-slate-50 transition cursor-pointer";
                 });
+                btn.className = "gender-btn bg-[#0284C7] text-white font-semibold py-3 rounded-xl shadow-xs transition cursor-pointer";
                 hitungBMI();
             });
         });
 
-        const inputWrapper = document.createElement("div");
-        inputWrapper.className = "grid grid-cols-2 gap-3 pt-2";
-        inputWrapper.innerHTML = `
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                <div class="flex justify-between text-xs font-bold mb-2">
-                    <span class="text-slate-600">Tinggi Badan</span>
-                    <span id="bmi-height-label" class="text-[#0284C7]">170 cm</span>
-                </div>
-                <input type="range" id="bmi-height-input" min="120" max="220" value="170" class="w-full accent-[#0284C7] cursor-pointer">
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                <div class="flex justify-between text-xs font-bold mb-2">
-                    <span class="text-slate-600">Berat Badan</span>
-                    <span id="bmi-weight-label" class="text-[#0284C7]">65 kg</span>
-                </div>
-                <input type="range" id="bmi-weight-input" min="30" max="160" value="65" class="w-full accent-[#0284C7] cursor-pointer">
-            </div>
-        `;
-        bmiLeft.appendChild(inputWrapper);
-
-        const heightSlider = document.getElementById("bmi-height-input");
-        const weightSlider = document.getElementById("bmi-weight-input");
-
         function hitungBMI() {
+            if (!heightSlider || !weightSlider) return;
+
             const h = parseFloat(heightSlider.value);
             const w = parseFloat(weightSlider.value);
-            document.getElementById("bmi-height-label").textContent = `${h} cm`;
-            document.getElementById("bmi-weight-label").textContent = `${w} kg`;
+            const age = ageSlider ? parseFloat(ageSlider.value) : 24;
+
+            document.getElementById("height-val").textContent = h;
+            document.getElementById("weight-val").textContent = w;
+            if (document.getElementById("age-val")) {
+                document.getElementById("age-val").textContent = age;
+            }
+            document.getElementById("ideal-height-text").textContent = `${h} cm`;
 
             const hMeter = h / 100;
             const bmi = (w / (hMeter * hMeter)).toFixed(1);
             const minIdeal = (18.5 * hMeter * hMeter).toFixed(1);
             const maxIdeal = (22.9 * hMeter * hMeter).toFixed(1);
 
-            let status = "Berat Badan Normal / Ideal";
-            let badgeColor = "bg-emerald-50 text-emerald-600";
-            let textColor = "text-emerald-600";
-            let saran = "Komposisi tubuh Anda berada dalam rentang sehat standar WHO. Pertahankan pola makan seimbang.";
+            document.getElementById("bmi-score").textContent = bmi;
+            document.getElementById("ideal-weight-range").textContent = `${minIdeal} kg – ${maxIdeal} kg`;
+
+            const badge = document.getElementById("bmi-badge");
+            const status = document.getElementById("bmi-status");
 
             if (bmi < 18.5) {
-                status = "Berat Badan Kurang (Underweight)";
-                badgeColor = "bg-amber-50 text-amber-600";
-                textColor = "text-amber-600";
-                saran = "Tingkatkan asupan kalori harian dengan protein berkualitas dan karbohidrat kompleks.";
-            } else if (bmi >= 23 && bmi <= 27.4) {
-                status = "Berat Badan Berlebih (Overweight)";
-                badgeColor = "bg-orange-50 text-orange-600";
-                textColor = "text-orange-600";
-                saran = "Kurangi konsumsi gula tambahan dan lakukan olahraga kardio minimal 150 menit per minggu.";
-            } else if (bmi >= 27.5) {
-                status = "Obesitas";
-                badgeColor = "bg-rose-50 text-rose-600";
-                textColor = "text-rose-600";
-                saran = "Disarankan berkonsultasi dengan dokter gizi klinis untuk program penurunan berat badan terukur.";
+                badge.textContent = "Kurang";
+                badge.className = "bg-amber-50 text-amber-600 text-xs font-bold px-3 py-1 rounded-full";
+                status.textContent = "Berat Badan Kurang (Underweight)";
+                status.className = "text-sm font-bold text-amber-600 mt-1";
+            } else if (bmi <= 22.9) {
+                badge.textContent = "Optimal";
+                badge.className = "bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full";
+                status.textContent = "Berat Badan Normal / Ideal";
+                status.className = "text-sm font-bold text-emerald-600 mt-1";
+            } else if (bmi <= 27.4) {
+                badge.textContent = "Berlebih";
+                badge.className = "bg-orange-50 text-orange-600 text-xs font-bold px-3 py-1 rounded-full";
+                status.textContent = "Berat Badan Berlebih (Overweight)";
+                status.className = "text-sm font-bold text-orange-600 mt-1";
+            } else {
+                badge.textContent = "Obesitas";
+                badge.className = "bg-rose-50 text-rose-600 text-xs font-bold px-3 py-1 rounded-full";
+                status.textContent = "Obesitas";
+                status.className = "text-sm font-bold text-rose-600 mt-1";
             }
-
-            bmiRight.innerHTML = `
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                    <h1 class="text-xs font-bold tracking-wider uppercase text-slate-400">HASIL ANALISIS BMI</h1>
-                    <span class="${badgeColor} text-xs font-bold px-3 py-1 rounded-full">${bmiGender === "male" ? "Pria" : "Wanita"}</span>
-                </div>
-                <div class="text-center my-2">
-                    <div class="text-5xl font-extrabold text-slate-900">${bmi}</div>
-                    <div class="text-sm font-bold ${textColor} mt-1">${status}</div>
-                </div>
-                <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3.5 mt-4">
-                    <div class="text-xs text-slate-600">Berat Badan Ideal untuk Tinggi <strong>${h} cm</strong>:</div>
-                    <div class="text-sm font-extrabold text-[#0284C7] mt-0.5">${minIdeal} kg – ${maxIdeal} kg</div>
-                </div>
-                <p class="text-xs text-slate-500 mt-3 leading-relaxed">${saran}</p>
-            `;
         }
 
-        heightSlider.addEventListener("input", hitungBMI);
-        weightSlider.addEventListener("input", hitungBMI);
+        heightSlider?.addEventListener("input", hitungBMI);
+        weightSlider?.addEventListener("input", hitungBMI);
+        ageSlider?.addEventListener("input", hitungBMI);
         hitungBMI();
     }
 
-    // KALKULATOR ESTIMASI KALORI (HARRIS-BENEDICT & TDEE)
+    // =========================================================================
+    // 3. KALKULATOR ESTIMASI KALORI (HARRIS-BENEDICT & TDEE)
+    // =========================================================================
     const kaloriSection = document.getElementById("kalori");
     if (kaloriSection) {
         const kaloriRight = kaloriSection.children[1];
-        const genderSelect = document.getElementById("gender");
-        const ageInput = document.getElementById("age");
+        const genderSelect = kaloriSection.querySelector("#gender");
+        const ageInput = kaloriSection.querySelector("#age");
         const weightInput = kaloriSection.querySelector("#weight");
-        const heightInput = document.getElementById("height");
-        const activitySelect = document.getElementById("activity");
+        const heightInput = kaloriSection.querySelector("#height");
+        const activitySelect = kaloriSection.querySelector("#activity");
         const goalButtons = kaloriSection.querySelectorAll("button");
-
-        if (!ageInput.value) ageInput.value = 24;
-        if (!weightInput.value) weightInput.value = 65;
-        if (!heightInput.value) heightInput.value = 170;
 
         let selectedGoal = "maintain";
 
@@ -174,8 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectedGoal = idx === 0 ? "lose" : idx === 1 ? "maintain" : "gain";
                 goalButtons.forEach((b, i) => {
                     b.className = i === idx
-                        ? "inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs hover:bg-[#0369A1] transition cursor-pointer"
-                        : "inline-flex items-center gap-1.5 bg-white text-slate-700 border border-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#0284C7] hover:text-[#0284C7] transition cursor-pointer";
+                        ? "bg-[#0284C7] text-white text-xs font-bold py-3 px-3 rounded-xl shadow-xs transition cursor-pointer"
+                        : "bg-white border border-slate-200 hover:border-sky-400 text-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition cursor-pointer";
                 });
                 hitungKalori();
             });
@@ -200,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 very_active: 1.9,
             };
 
-            let tdee = bmr * (multipliers[activity] || 1.2);
+            let tdee = bmr * (multipliers[activity] || 1.55);
             let labelGoal = "Mempertahankan Berat Badan";
             if (selectedGoal === "lose") {
                 tdee -= 500;
@@ -216,12 +196,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const fat = Math.round((finalCal * 0.25) / 9);
 
             kaloriRight.innerHTML = `
-                <h1 class="text-xs font-bold tracking-wider uppercase text-slate-400 mb-2">KEBUTUHAN KALORI HARIAN</h1>
-                <div class="my-2">
-                    <div class="text-4xl font-extrabold text-[#0284C7]">${finalCal.toLocaleString("id-ID")} <span class="text-base font-semibold text-slate-500">kkal/hari</span></div>
-                    <p class="text-xs font-semibold text-slate-600 mt-1">Target: ${labelGoal} (BMR: ${Math.round(bmr)} kkal)</p>
-                </div>
-                <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-100 text-center">
+                <span class="text-xs font-bold tracking-wider text-slate-400 uppercase block">KEBUTUHAN KALORI HARIAN</span>
+                <div class="text-4xl font-extrabold text-[#0284C7]">${finalCal.toLocaleString("id-ID")} <span class="text-base font-semibold text-slate-500">kkal/hari</span></div>
+                <p class="text-xs font-semibold text-slate-600">Target: ${labelGoal} (BMR: ${Math.round(bmr)} kkal)</p>
+                <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 text-center">
                     <div class="bg-slate-50 p-2.5 rounded-xl">
                         <div class="text-[11px] text-slate-400 font-semibold">Karbohidrat</div>
                         <div class="text-sm font-extrabold text-slate-800">${carbs}g</div>
@@ -239,13 +217,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         [genderSelect, ageInput, weightInput, heightInput, activitySelect].forEach((el) => {
-            el.addEventListener("input", hitungKalori);
-            el.addEventListener("change", hitungKalori);
+            el?.addEventListener("input", hitungKalori);
+            el?.addEventListener("change", hitungKalori);
         });
         hitungKalori();
     }
 
-    // KALKULATOR & TRACKER ASUPAN AIR HARIAN
+    // =========================================================================
+    // 4. KALKULATOR & TRACKER ASUPAN AIR HARIAN
+    // =========================================================================
     const airSection = document.getElementById("asupan-air");
     if (airSection) {
         const airLeft = airSection.children[0];
@@ -253,22 +233,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const airSliders = airLeft.querySelectorAll('input[type="range"]');
         const airWeightRange = airSliders[0];
         const airActRange = airSliders[1];
+        const valueLabels = airLeft.querySelectorAll("span.text-\\[\\#0284C7\\]");
         const weatherButtons = airLeft.querySelectorAll("button");
-
-        airWeightRange.value = 65;
-        airActRange.value = 30;
 
         let weatherBonus = 0;
         let glassesDrunk = 0;
-        let targetGlasses = 8;
+        let targetGlasses = 9;
 
         weatherButtons.forEach((btn, idx) => {
             btn.addEventListener("click", () => {
                 weatherBonus = idx === 2 ? 500 : idx === 0 ? -150 : 0;
                 weatherButtons.forEach((b, i) => {
                     b.className = i === idx
-                        ? "inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs hover:bg-[#0369A1] transition cursor-pointer"
-                        : "inline-flex items-center gap-1.5 bg-white text-slate-700 border border-slate-200 text-xs font-bold px-4 py-2.5 rounded-xl hover:border-[#0284C7] transition cursor-pointer";
+                        ? "bg-[#0284C7] text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer transition"
+                        : "bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl cursor-pointer transition";
                 });
                 hitungAir();
             });
@@ -287,8 +265,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 glassBtn.type = "button";
                 glassBtn.title = `Gelas ke-${i} (250 ml)`;
                 glassBtn.className = filled
-                    ? "h-10 rounded-lg bg-[#0284C7] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
-                    : "h-10 rounded-lg bg-slate-100 text-slate-400 hover:bg-sky-50 hover:text-[#0284C7] text-xs font-bold border border-slate-200 transition cursor-pointer";
+                    ? "h-9 rounded-lg bg-[#0284C7] text-white text-xs font-bold shadow-2xs transition cursor-pointer"
+                    : "h-9 rounded-lg bg-slate-100 text-slate-400 hover:bg-sky-50 hover:text-[#0284C7] text-xs font-bold border border-slate-200 transition cursor-pointer";
                 glassBtn.textContent = `${i}`;
                 glassBtn.addEventListener("click", () => {
                     glassesDrunk = glassesDrunk === i ? i - 1 : i;
@@ -302,33 +280,28 @@ document.addEventListener('DOMContentLoaded', () => {
             const w = parseFloat(airWeightRange.value);
             const mins = parseFloat(airActRange.value);
 
+            if (valueLabels[0]) valueLabels[0].textContent = `${w} kg`;
+            if (valueLabels[1]) valueLabels[1].textContent = `${mins} Menit`;
+
             const totalMl = Math.round(w * 30 + mins * 12 + weatherBonus);
             const liters = (totalMl / 1000).toFixed(2);
             targetGlasses = Math.max(4, Math.round(totalMl / 250));
             if (glassesDrunk > targetGlasses) glassesDrunk = targetGlasses;
 
             airRight.innerHTML = `
-                <h1 class="text-xs font-bold tracking-wider uppercase text-slate-400">TARGET HIDRASI HARIAN</h1>
-                <p class="text-xs text-slate-500">Berat: <strong>${w} kg</strong> • Aktivitas: <strong>${mins} menit</strong></p>
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-sky-50 text-[#0284C7] border border-sky-100 px-4 py-3 rounded-xl text-center">
-                        <div class="text-[11px] font-semibold">Target Hidrasi</div>
-                        <div class="text-lg font-extrabold">${liters} Liter</div>
-                    </div>
-                    <div class="bg-cyan-50 text-cyan-700 border border-cyan-100 px-4 py-3 rounded-xl text-center">
-                        <div class="text-[11px] font-semibold">Kebutuhan Air</div>
-                        <div class="text-lg font-extrabold">${totalMl} ml</div>
-                    </div>
+                <span class="text-xs font-bold tracking-wider text-slate-400 uppercase block">TARGET HIDRASI HARIAN</span>
+                <div class="text-4xl font-extrabold text-cyan-600">${liters} Liter</div>
+                <p class="text-xs text-slate-500">Setara dengan ±${targetGlasses} gelas air mineral (250 ml) per hari (${totalMl.toLocaleString("id-ID")} ml).</p>
+                <div class="pt-3 border-t border-slate-100 text-left space-y-2">
+                    <div id="glass-counter-text" class="text-xs font-bold text-slate-800">Logger Minum: ${glassesDrunk} dari ${targetGlasses} gelas</div>
+                    <div id="glass-tracker-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-1.5"></div>
                 </div>
-                <h1 id="glass-counter-text" class="text-sm font-bold text-slate-800 pt-2">Logger Minum: ${glassesDrunk} dari ${targetGlasses} gelas</h1>
-                <p class="text-xs text-slate-500">Klik pada gelas (250 ml/gelas) untuk mencatat konsumsi air:</p>
-                <div id="glass-tracker-grid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 pt-1"></div>
             `;
             renderGlasses();
         }
 
-        airWeightRange.addEventListener("input", hitungAir);
-        airActRange.addEventListener("input", hitungAir);
+        airWeightRange?.addEventListener("input", hitungAir);
+        airActRange?.addEventListener("input", hitungAir);
         hitungAir();
     }
 
@@ -396,19 +369,52 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // PANDUAN EDUKASI & DARURAT MEDIS & FAQ ACCORDION & TANYA DOKTER CEPAT
+    const artikelDetail = {
+        "Memahami Hasil Cek Darah Lengkap": `
+            <p class="mb-3">Pemeriksaan darah lengkap (<em>Complete Blood Count</em>) mengevaluasi tiga komponen utama sel darah:</p>
+            <ul class="list-disc pl-5 space-y-1.5 mb-3">
+                <li><strong>Hemoglobin (Hb):</strong> Normal 13–17 g/dL (pria) dan 12–15 g/dL (wanita). Kadar rendah menandakan risiko anemia.</li>
+                <li><strong>Leukosit (Sel Darah Putih):</strong> Normal 4.000–10.000/µL. Peningkatan sering berkaitan dengan infeksi atau peradangan.</li>
+                <li><strong>Trombosit:</strong> Normal 150.000–450.000/µL. Berperan penting dalam proses pembekuan darah.</li>
+            </ul>
+            <p>Selalu konsultasikan hasil laboratorium bersama dokter untuk interpretasi sesuai kondisi klinis Anda.</p>
+        `,
+        "Panduan Gizi Seimbang & Porsi Harian": `
+            <p class="mb-3">Konsep <strong>Isi Piringku</strong> dari Kemenkes RI membagi satu piring makan menjadi:</p>
+            <ul class="list-disc pl-5 space-y-1.5 mb-3">
+                <li><strong>50% Sayur dan Buah:</strong> Sumber serat, vitamin, dan mineral antioksidan.</li>
+                <li><strong>50% Makanan Pokok & Lauk Pauk:</strong> Karbohidrat kompleks (nasi merah, kentang, ubi) serta protein hewani/nabati rendah lemak.</li>
+            </ul>
+            <p>Batasi konsumsi harian maksimal <strong>4 sdm gula</strong>, <strong>1 sdt garam</strong>, dan <strong>5 sdm lemak/minyak</strong> (G4G1L5).</p>
+        `,
+        "Mencegah Hipertensi Sejak Usia Muda": `
+            <p class="mb-3">Tekanan darah normal berada di bawah <strong>120/80 mmHg</strong>. Hipertensi sering muncul tanpa gejala hingga memicu komplikasi jantung atau ginjal.</p>
+            <p>Langkah pencegahan utama meliputi mengurangi makanan tinggi natrium/instan, olahraga aerobik rutin 30 menit per hari, menjaga berat badan ideal, serta berhenti merokok.</p>
+        `,
+        "Bijak Menggunakan Antibiotik & Obat Bebas": `
+            <p class="mb-3">Antibiotik hanya efektif untuk mengatasi <strong>infeksi bakteri</strong>, bukan infeksi virus seperti flu biasa atau batuk pilek ringan.</p>
+            <p>Habiskan antibiotik sesuai durasi resep dokter meskipun gejala sudah membaik, dan perhatikan tanda lingkaran pada kemasan obat (Hijau: bebas, Biru: bebas terbatas, Merah dengan huruf K: wajib resep dokter).</p>
+        `,
+        "Manajemen Stres & Kualitas Tidur Sehat": `
+            <p class="mb-3">Kurang tidur kronis meningkatkan hormon kortisol yang memicu gangguan metabolisme dan tekanan darah.</p>
+            <p>Terapkan jadwal tidur konsisten <strong>7–8 jam setiap malam</strong>, hindari paparan layar gawai 45 menit sebelum tidur, serta latih teknik pernapasan dalam (<em>box breathing</em>) saat stres memuncak.</p>
+        `,
+        "Pertolongan Pertama Cedera & Demam Akut": `
+            <p class="mb-3">Saat mengalami demam akut, perbanyak asupan cairan, gunakan kompres hangat di lipatan ketiak/leher, dan konsumsi penurun panas sesuai dosis.</p>
+            <p>Segera menuju IGD atau hubungi layanan darurat <strong>119</strong> bila demam disertai kejang, sesak napas, penurunan kesadaran, atau nyeri dada hebat.</p>
+        `,
+    };
+
     document.querySelectorAll("#panduan-edukasi button").forEach((btn) => {
         btn.addEventListener("click", () => {
             const card = btn.closest("div");
-            const title = card.querySelector("h3")?.textContent || "Artikel Kesehatan";
-            openModal(
-                title,
-                `<p class="mb-3">Artikel medis ini disusun dan ditinjau oleh tim dokter mitra <strong>VitalHealth</strong> berdasarkan pedoman klinis terkini.</p>
-                 <p>Menjaga pola makan bergizi seimbang, hidrasi yang cukup, istirahat 7–8 jam setiap malam, serta pemeriksaan indikator vital secara berkala merupakan langkah preventif utama untuk menjaga kesehatan jangka panjang.</p>`,
-                false
-            );
+            const title = card.querySelector("h3")?.textContent.trim() || "Artikel Kesehatan";
+            const content = artikelDetail[title] || "<p>Informasi edukasi medis terverifikasi oleh tim dokter VitalHealth.</p>";
+            openModal(title, content, false);
         });
     });
 
+    // MODAL DARURAT MEDIS (119 / 112)
     document.querySelectorAll("#darurat-medis button").forEach((btn) => {
         btn.addEventListener("click", () => {
             const label = btn.textContent.trim();
@@ -422,6 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // FAQ ACCORDION
     document.querySelectorAll("#faq .grid-cols-2 > div").forEach((item) => {
         const question = item.querySelector("h3");
         const answer = item.querySelector("p");
@@ -435,6 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // TANYA DOKTER CEPAT (MODAL POPUP)
     const floatingBtn = document.querySelector(".fixed.bottom-6.right-6 button");
     if (floatingBtn) {
         floatingBtn.addEventListener("click", () => {

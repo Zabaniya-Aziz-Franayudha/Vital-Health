@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,9 +29,9 @@
         <div class="flex justify-content-center items-center space-x-6">
             <ul class="flex space-x-6 text-sm font-medium">
                 <li><a href="#" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="book-heart" class="w-4 h-4 text-[#0284C7]"></i>Penyakit A-Z</a></li>
-                <li><a href="#" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="calendar-clock" class="w-4 h-4 text-[#0284C7]"></i>Jadwal Dokter</a></li>
-                <li><a href="#" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="file-text" class="w-4 h-4 text-[#0284C7]"></i>Panduan Medis</a></li>
-                <li><a href="#" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="help-circle" class="w-4 h-4 text-[#0284C7]"></i>FAQ</a></li>
+                <li><a href="#dokter" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="calendar-clock" class="w-4 h-4 text-[#0284C7]"></i>Jadwal Dokter</a></li>
+                <li><a href="#panduan-edukasi" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="file-text" class="w-4 h-4 text-[#0284C7]"></i>Panduan Medis</a></li>
+                <li><a href="#faq" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="help-circle" class="w-4 h-4 text-[#0284C7]"></i>FAQ</a></li>
             </ul>
             <div class="relative flex items-center">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
@@ -101,7 +101,6 @@
 
             <!-- Main Calculator Card -->
             <div class="bg-slate-50/70 border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-sm">
-                
                 <!-- TAB 1: BMI -->
                 <div id="bmi" class="calc-panel grid lg:grid-cols-12 gap-8 items-start">
                     <!-- Left Form -->
@@ -291,7 +290,7 @@
      <hr class="border-slate-100">
 
     <!-- Section Dokter -->
-    <section id="dokter" class="max-w-7xl mx-auto py-16 px-6">
+    <section id="dokter" class="scroll-mt-24 max-w-7xl mx-auto py-16 px-6">
         <div class="grid grid-cols-2 gap-6 items-end mb-8">
             <div>
                 <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2 flex items-center gap-2.5">
@@ -323,10 +322,11 @@
         </div>
 
         <div class="grid grid-cols-4 gap-5">
+            <!-- Dokter 1 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1588776814546-1e7f3b8c5d4e" alt="Dokter 1" class="w-full h-40 object-cover rounded-xl mb-3 bg-slate-100">
-                    <h2 class="text-base font-bold text-slate-900">Dr. John Doe</h2>
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="dr. Budi Santoso, Sp.PD" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <h2 class="text-base font-bold text-slate-900">dr. Budi Santoso, Sp.PD</h2>
                     <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Penyakit Dalam</p>
                 </div>
                 <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
@@ -340,11 +340,13 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Dokter 2 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1588776814546-1e7f3b8c5d4e" alt="Dokter 1" class="w-full h-40 object-cover rounded-xl mb-3 bg-slate-100">
-                    <h2 class="text-base font-bold text-slate-900">Dr. John Doe</h2>
-                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Penyakit Dalam</p>
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80" alt="dr. Amanda Sharma, Sp.A" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <h2 class="text-base font-bold text-slate-900">dr. Amanda Sharma, Sp.A</h2>
+                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Anak (Pediatri)</p>
                 </div>
                 <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
                     <button class="inline-flex items-center justify-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
@@ -357,11 +359,13 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Dokter 3 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1588776814546-1e7f3b8c5d4e" alt="Dokter 1" class="w-full h-40 object-cover rounded-xl mb-3 bg-slate-100">
-                    <h2 class="text-base font-bold text-slate-900">Dr. John Doe</h2>
-                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Penyakit Dalam</p>
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="dr. Sarah Jenkins, Sp.JP" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <h2 class="text-base font-bold text-slate-900">dr. Sarah Jenkins, Sp.JP</h2>
+                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Jantung (Kardiologi)</p>
                 </div>
                 <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
                     <button class="inline-flex items-center justify-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
@@ -374,11 +378,13 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Dokter 4 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1588776814546-1e7f3b8c5d4e" alt="Dokter 1" class="w-full h-40 object-cover rounded-xl mb-3 bg-slate-100">
-                    <h2 class="text-base font-bold text-slate-900">Dr. John Doe</h2>
-                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Penyakit Dalam</p>
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="dr. Larasati Putri, Sp.KK" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <h2 class="text-base font-bold text-slate-900">dr. Larasati Putri, Sp.KK</h2>
+                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Kulit &amp; Alergi</p>
                 </div>
                 <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
                     <button class="inline-flex items-center justify-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
@@ -391,11 +397,13 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Dokter 5 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1588776814546-1e7f3b8c5d4e" alt="Dokter 1" class="w-full h-40 object-cover rounded-xl mb-3 bg-slate-100">
-                    <h2 class="text-base font-bold text-slate-900">Dr. John Doe</h2>
-                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Penyakit Dalam</p>
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="dr. Kevin Pratama, Sp.KJ" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <h2 class="text-base font-bold text-slate-900">dr. Kevin Pratama, Sp.KJ</h2>
+                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Kesehatan Jiwa</p>
                 </div>
                 <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
                     <button class="inline-flex items-center justify-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
@@ -408,11 +416,13 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Dokter 6 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1588776814546-1e7f3b8c5d4e" alt="Dokter 1" class="w-full h-40 object-cover rounded-xl mb-3 bg-slate-100">
-                    <h2 class="text-base font-bold text-slate-900">Dr. John Doe</h2>
-                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Penyakit Dalam</p>
+                    <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=500&q=80" alt="dr. Nadia Kusuma, Sp.GK" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <h2 class="text-base font-bold text-slate-900">dr. Nadia Kusuma, Sp.GK</h2>
+                    <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Gizi Klinis</p>
                 </div>
                 <div class="flex flex-col gap-2 pt-2 border-t border-slate-100">
                     <button class="inline-flex items-center justify-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
@@ -431,11 +441,11 @@
     <hr class="border-slate-100">
 
     <!-- Section Panduan Medis/Kesehatan -->
-    <section id="panduan-edukasi" class="bg-white py-16 px-6 border-t border-slate-100">
+    <section id="panduan-edukasi" class="scroll-mt-24 bg-white py-16 px-6 border-t border-slate-100">
         <div class="max-w-3xl mx-auto text-center mb-12">
             <span class="inline-flex items-center gap-1.5 bg-sky-50 text-[#0284C7] text-[11px] font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-full border border-sky-100 mb-3">
                 <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                    EDUKASI &amp; PANDUAN MEDIS
+                EDUKASI &amp; PANDUAN MEDIS
             </span>
             <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
                 Pusat Edukasi Kesehatan Terpercaya
@@ -445,78 +455,89 @@
             </p>
         </div>
         <div class="max-w-7xl mx-auto grid grid-cols-3 gap-6">
+            <!-- Kartu 1 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center mb-3">
                         <i data-lucide="book-open" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Edukasi 1</h3>
-                    <p class="text-sm text-slate-500">Deskripsi panduan edukasi 1...</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Memahami Hasil Cek Darah Lengkap</h3>
+                    <p class="text-sm text-slate-500">Panduan membaca angka hemoglobin, leukosit, trombosit, serta indikator kolesterol dan gula darah puasa.</p>
                 </div>
                 <button class="w-fit inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
                     <span>Baca Selengkapnya</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
+
+            <!-- Kartu 2 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
                         <i data-lucide="salad" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Edukasi 2</h3>
-                    <p class="text-sm text-slate-500">Deskripsi panduan edukasi 2...</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Gizi Seimbang &amp; Porsi Harian</h3>
+                    <p class="text-sm text-slate-500">Mengenal prinsip Isi Piringku, takaran makronutrisi harian, dan cara membatasi asupan gula, garam, serta lemak.</p>
                 </div>
                 <button class="w-fit inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
                     <span>Baca Selengkapnya</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
+
+            <!-- Kartu 3 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
                         <i data-lucide="heart-handshake" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Edukasi 3</h3>
-                    <p class="text-sm text-slate-500">Deskripsi panduan edukasi 3...</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Mencegah Hipertensi Sejak Usia Muda</h3>
+                    <p class="text-sm text-slate-500">Mengenali gejala awal tekanan darah tinggi (silent killer) serta langkah pengendalian alami lewat pola hidup aktif.</p>
                 </div>
                 <button class="w-fit inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
                     <span>Baca Selengkapnya</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
+
+            <!-- Kartu 4 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
                         <i data-lucide="pill" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Edukasi 1</h3>
-                    <p class="text-sm text-slate-500">Deskripsi panduan edukasi 1...</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Bijak Menggunakan Antibiotik &amp; Obat Bebas</h3>
+                    <p class="text-sm text-slate-500">Aturan aman konsumsi obat sesuai resep dokter untuk mencegah resistensi antibiotik dan efek samping interaksi obat.</p>
                 </div>
                 <button class="w-fit inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
                     <span>Baca Selengkapnya</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
+
+            <!-- Kartu 5 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3">
                         <i data-lucide="brain-circuit" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Edukasi 2</h3>
-                    <p class="text-sm text-slate-500">Deskripsi panduan edukasi 2...</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Manajemen Stres &amp; Kualitas Tidur Sehat</h3>
+                    <p class="text-sm text-slate-500">Teknik relaksasi pernapasan dan kebiasaan sleep hygiene untuk menjaga kestabilan kesehatan mental dan fokus harian.</p>
                 </div>
                 <button class="w-fit inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
                     <span>Baca Selengkapnya</span>
                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </button>
             </div>
+
+            <!-- Kartu 6 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-3">
                         <i data-lucide="shield-plus" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2">Panduan Edukasi 3</h3>
-                    <p class="text-sm text-slate-500">Deskripsi panduan edukasi 3...</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Pertolongan Pertama Cedera &amp; Demam Akut</h3>
+                    <p class="text-sm text-slate-500">Langkah penanganan awal di rumah saat menghadapi demam tinggi, luka ringan, dehidrasi, serta tanda bahaya ke IGD.</p>
                 </div>
                 <button class="w-fit inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#0369A1] transition cursor-pointer">
                     <span>Baca Selengkapnya</span>
@@ -592,42 +613,66 @@
     </div>
 
     <!-- Section Footer -->
-    <footer class="bg-[#0B1324] text-slate-300 py-14 px-8 mt-8">
-        <div class="max-w-7xl mx-auto grid grid-cols-3 gap-8">
-            <div>
-                <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-[#0284C7] text-white flex items-center justify-center">
-                        <i data-lucide="heart-pulse" class="w-5 h-5"></i>
-                    </span>
-                    <span>Tentang Kami</span>
-                </h3>
-                <p class="text-sm text-slate-400 leading-relaxed">Vital Health adalah platform layanan medis yang menyediakan informasi kesehatan, konsultasi dokter, dan kalkulator kesehatan interaktif.</p>
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-                    <i data-lucide="headset" class="w-5 h-5 text-[#0EA5E9]"></i>
-                    <span>Kontak</span>
-                </h3>
-                <p class="text-sm text-slate-400 flex items-center gap-2 mt-2">
-                    <i data-lucide="mail" class="w-4 h-4 text-[#0EA5E9]"></i>
-                    <span>Email: info@vitalhealth.com</span>
-                </p>
-                <p class="text-sm text-slate-400 flex items-center gap-2 mt-2">
-                    <i data-lucide="phone" class="w-4 h-4 text-[#0EA5E9]"></i>
-                    <span>Telepon: (123) 456-7890</span>
-                </p>
-            </div>
-            <div>
-                <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-                    <i data-lucide="share-2" class="w-5 h-5 text-[#0EA5E9]"></i>
-                    <span>Ikuti Kami</span>
-                </h3>
-                <p class="text-sm text-slate-400">Ikuti kami di media sosial untuk update terbaru.</p>
-                <div class="flex items-center gap-3 mt-4">
-                    <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-[#0284C7] text-slate-300 hover:text-white flex items-center justify-center transition"><i data-lucide="instagram" class="w-4 h-4"></i></a>
-                    <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-[#0284C7] text-slate-300 hover:text-white flex items-center justify-center transition"><i data-lucide="globe" class="w-4 h-4"></i></a>
-                    <a href="#" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-[#0284C7] text-slate-300 hover:text-white flex items-center justify-center transition"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+    <footer class="bg-[#0B1324] text-slate-300 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <!-- Col 1 -->
+                <div class="md:col-span-5 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#0284C7] flex items-center justify-center text-white">
+                            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <div class="text-xl font-extrabold text-white">
+                                Vital<span class="text-[#0EA5E9]">Health</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400">One-Page Health Hub</div>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Platform kesehatan terpadu satu halaman yang menggabungkan edukasi medis terpercaya, alat ukur kesehatan harian interaktif, dan akses cepat konsultasi dokter.
+                    </p>
                 </div>
+
+                <!-- Col 2 -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">NAVIGASI HALAMAN</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#kalkulator" class="hover:text-white transition">Kalkulator BMI (Indeks Massa Tubuh)</a></li>
+                        <li><a href="#kalkulator" class="hover:text-white transition">Estimasi Kebutuhan Kalori Harian (TDEE)</a></li>
+                        <li><a href="#kalkulator" class="hover:text-white transition">Kalkulator &amp; Tracker Asupan Air</a></li>
+                        <li><a href="#dokter" class="hover:text-white transition">Katalog &amp; Jadwal Praktik Dokter</a></li>
+                        <li><a href="#panduan-edukasi" class="hover:text-white transition">Pusat Artikel &amp; Panduan Singkat</a></li>
+                        <li><a href="#faq" class="hover:text-white transition">Pertanyaan Umum (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="text-xs font-bold tracking-wider text-white uppercase">STANDAR &amp; KEMITRAAN MEDIS</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Seluruh dokter mitra terdaftar resmi pada Konsil Kedokteran Indonesia (KKI) dan Ikatan Dokter Indonesia (IDI) dengan STR &amp; SIP aktif.
+                    </p>
+                    <div class="space-y-2.5 pt-2 text-sm text-slate-300">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#0EA5E9]"></i>
+                            <span>Bandung / Jakarta, Indonesia</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-[#0EA5E9]"></i>
+                            <span>kontak@vitalhealth.id</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Disclaimer -->
+            <div class="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500">
+                <p class="max-w-2xl leading-relaxed">
+                    <strong class="text-slate-400">Disclaimer Medis:</strong> Informasi pada situs Vital Health ditujukan sebagai sarana edukasi dan triase awal kesehatan. Layanan ini bukan pengganti pertolongan darurat di rumah sakit.
+                </p>
+                <p class="shrink-0">© 2026 VitalHealth. Hak cipta dilindungi.</p>
             </div>
         </div>
     </footer>
