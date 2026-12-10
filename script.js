@@ -304,63 +304,97 @@ document.addEventListener('DOMContentLoaded', () => {
     const dokterSection = document.getElementById("dokter");
     if (dokterSection) {
         const searchInput = dokterSection.querySelector('input[type="text"]');
-        const searchBtn = dokterSection.querySelector("div:first-child button");
-        const categoryBtns = dokterSection.querySelectorAll(".grid-flow-col button");
-        const doctorCards = dokterSection.querySelectorAll(".grid-cols-4 > div");
+        const searchBtn = dokterSection.querySelector(".grid.grid-cols-1.lg\\:grid-cols-2 button");
+        const filterContainer = dokterSection.querySelector(".overflow-x-auto");
+        const filterBtns = filterContainer ? filterContainer.querySelectorAll("button") : [];
+        const doctorGrid = dokterSection.querySelector(".grid.grid-cols-1.sm\\:grid-cols-2");
+        const doctorCards = doctorGrid ? Array.from(doctorGrid.children) : [];
 
-        const sampleDoctors = [
-            { name: "dr. Budi Santoso, Sp.PD", spec: "Spesialis Penyakit Dalam", cat: "Dokter Umum & Penyakit Dalam" },
-            { name: "dr. Amanda Sharma, Sp.A", spec: "Spesialis Anak (Pediatri)", cat: "Spesialis Anak (Pediatri)" },
-            { name: "dr. Sarah Jenkins, Sp.JP", spec: "Spesialis Jantung (Kardiologi)", cat: "Jantung (Kardiologi)" },
-            { name: "dr. Larasati Putri, Sp.KK", spec: "Spesialis Kulit & Alergi", cat: "Kulit & Alergi" },
-            { name: "dr. Kevin Pratama, Sp.KJ", spec: "Spesialis Kesehatan Jiwa", cat: "Kesehatan Jiwa" },
-            { name: "dr. Nadia Kusuma, Sp.GK", spec: "Spesialis Gizi Klinis", cat: "Gizi Klinis" },
-        ];
-
-        doctorCards.forEach((card, i) => {
-            const doc = sampleDoctors[i % sampleDoctors.length];
-            card.dataset.category = doc.cat;
-            const titleEl = card.querySelector("h2");
-            const specEl = card.querySelector("p");
-            if (titleEl) titleEl.textContent = doc.name;
-            if (specEl) specEl.textContent = doc.spec;
-
-            const cardBtns = card.querySelectorAll("button");
-            cardBtns.forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    openModal(
-                        btn.textContent.trim(),
-                        `Layanan <strong>${btn.textContent.trim()}</strong> bersama <strong>${doc.name}</strong> (${doc.spec}). Silakan isi nama dan keluhan singkat Anda di bawah ini:`,
-                        true
-                    );
-                });
-            });
-        });
+        let activeCategory = "Semua Spesialis";
 
         function filterDoctors() {
-            const query = (searchInput?.value || "").toLowerCase();
-            const activeCatBtn = Array.from(categoryBtns).find((b) => b.classList.contains("bg-[#0284C7]"));
-            const activeCat = activeCatBtn ? activeCatBtn.textContent.trim() : "Semua Spesialis";
+            const keyword = (searchInput?.value || "").toLowerCase().trim();
 
             doctorCards.forEach((card) => {
-                const textMatch = card.textContent.toLowerCase().includes(query);
-                const catMatch = activeCat === "Semua Spesialis" || card.dataset.category === activeCat;
-                card.style.display = textMatch && catMatch ? "" : "none";
+                const name = (card.querySelector("h2")?.textContent || "").toLowerCase();
+                const spec = (card.querySelector("p")?.textContent || "").toLowerCase();
+
+                let matchCategory = false;
+                const cat = activeCategory.toLowerCase();
+                if (cat.includes("semua")) {
+                    matchCategory = true;
+                } else if (cat.includes("penyakit dalam") && spec.includes("penyakit dalam")) {
+                    matchCategory = true;
+                } else if (cat.includes("anak") && spec.includes("anak")) {
+                    matchCategory = true;
+                } else if (cat.includes("jantung") && spec.includes("jantung")) {
+                    matchCategory = true;
+                } else if (cat.includes("kulit") && spec.includes("kulit")) {
+                    matchCategory = true;
+                } else if (cat.includes("jiwa") && spec.includes("jiwa")) {
+                    matchCategory = true;
+                } else if (cat.includes("gizi") && spec.includes("gizi")) {
+                    matchCategory = true;
+                }
+
+                const matchSearch = !keyword || name.includes(keyword) || spec.includes(keyword);
+
+                if (matchCategory && matchSearch) {
+                    card.classList.remove("hidden");
+                } else {
+                    card.classList.add("hidden");
+                }
             });
         }
 
-        categoryBtns.forEach((btn) => {
+        filterBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
-                categoryBtns.forEach((b) => {
-                    b.className = "inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer";
+                activeCategory = btn.textContent.trim();
+
+                filterBtns.forEach((b) => {
+                    b.className = "shrink-0 inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer";
                 });
-                btn.className = "inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs cursor-pointer";
+                btn.className = "shrink-0 inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs cursor-pointer";
+
                 filterDoctors();
             });
         });
 
         searchInput?.addEventListener("input", filterDoctors);
-        searchBtn?.addEventListener("click", filterDoctors);
+        searchBtn?.addEventListener("click", (e) => {
+            e.preventDefault();
+            filterDoctors();
+        });
+
+        doctorCards.forEach((card) => {
+            const docName = card.querySelector("h2")?.textContent.trim() || "Dokter Spesialis";
+            const docSpec = card.querySelector("p")?.textContent.trim() || "";
+            const actionBtns = card.querySelectorAll("button");
+
+            // Konsultasi Online
+            actionBtns[0]?.addEventListener("click", () => {
+                if (typeof openModal === "function") {
+                    openModal(
+                        `Konsultasi Online — ${docName}`,
+                        `<p class="mb-2 text-xs font-semibold text-[#0284C7]">${docSpec}</p>
+                         <p class="text-xs text-slate-500">Isi data diri dan keluhan utama Anda untuk memulai sesi telekonsultasi langsung dengan dokter.</p>`,
+                        true
+                    );
+                }
+            });
+
+            // Reservasi Janji Temu
+            actionBtns[1]?.addEventListener("click", () => {
+                if (typeof openModal === "function") {
+                    openModal(
+                        `Reservasi Janji Temu — ${docName}`,
+                        `<p class="mb-2 text-xs font-semibold text-[#0284C7]">${docSpec}</p>
+                         <p class="text-xs text-slate-500">Tuliskan tanggal dan jam kunjungan yang Anda inginkan untuk pemeriksaan tatap muka di klinik.</p>`,
+                        true
+                    );
+                }
+            });
+        });
     }
 
     // PANDUAN EDUKASI & DARURAT MEDIS & FAQ ACCORDION & TANYA DOKTER CEPAT
