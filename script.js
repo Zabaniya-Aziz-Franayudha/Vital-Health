@@ -1,3 +1,4 @@
+// 
 document.addEventListener('DOMContentLoaded', () => {
     // Inisialisasi ikon lucide jika tersedia
     if (window.lucide) {
@@ -59,9 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener("click", () => setActiveTab(btn));
     });
 
-    // =========================================================================
-    // 2. KALKULATOR BMI (INDEKS MASSA TUBUH)
-    // =========================================================================
+    // KALKULATOR BMI
     const bmiSection = document.getElementById("bmi");
     if (bmiSection) {
         const genderBtns = bmiSection.querySelectorAll(".gender-btn");
@@ -133,9 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hitungBMI();
     }
 
-    // =========================================================================
-    // 3. KALKULATOR ESTIMASI KALORI (HARRIS-BENEDICT & TDEE)
-    // =========================================================================
+    // KALKULATOR ESTIMASI KEBUTUHAN KALORI HARIAN
     const kaloriSection = document.getElementById("kalori");
     if (kaloriSection) {
         const kaloriRight = kaloriSection.children[1];
@@ -223,9 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hitungKalori();
     }
 
-    // =========================================================================
-    // 4. KALKULATOR & TRACKER ASUPAN AIR HARIAN
-    // =========================================================================
+    // KALKULATOR ASUPAN AIR MINERAL HARIAN
     const airSection = document.getElementById("asupan-air");
     if (airSection) {
         const airLeft = airSection.children[0];
@@ -405,6 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `,
     };
 
+    // MODAL PANDUAN EDUKASI
     document.querySelectorAll("#panduan-edukasi button").forEach((btn) => {
         btn.addEventListener("click", () => {
             const card = btn.closest("div");
@@ -468,14 +464,15 @@ document.addEventListener('DOMContentLoaded', () => {
             <form id="modal-form" class="space-y-3 hidden shrink-0">
                 <input type="text" required placeholder="Nama Lengkap Pasien" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#0284C7]">
                 <textarea required rows="3" placeholder="Tuliskan keluhan atau jadwal yang diinginkan..." class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#0284C7]"></textarea>
+                <input type="number" required placeholder="No. HP / WhatsApp Aktif" class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-[#0284C7]">
                 <button type="submit" class="w-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-sm py-3 rounded-xl shadow-xs transition cursor-pointer">Kirim Permintaan</button>
             </form>
         </div>
     `;
     document.body.appendChild(modal);
 
+    // Fungsi untuk membuka modal dengan konten dinamis
     function openModal(title, bodyHtml, withForm = false) {
-        // Pastikan selalu kembali ke ukuran standar (max-w-md) untuk modal biasa
         const modalBox = document.getElementById("modal-box");
         modalBox.className = "bg-white rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col p-6 sm:p-7 shadow-2xl border border-slate-100 space-y-4 transition-all";
 
@@ -522,15 +519,12 @@ document.addEventListener('DOMContentLoaded', () => {
         listContainer.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Memuat data penyakit berawalan "${huruf}" dari API...</p>`;
 
         try {
-            // Mengambil data kondisi medis & kode ICD-10 dari NIH API
+            // Mengambil data kondisi medis NIH API
             const url = `https://clinicaltables.nlm.nih.gov/api/conditions/v3/search?terms=${encodeURIComponent(huruf)}&maxList=30&df=consumer_name,icd10cm_codes,info_link_data`;
             const response = await fetch(url);
             const data = await response.json();
-
-            // Format response NIH: [totalCount, codesArray, extraFields, displayArray]
             const results = data[3] || [];
 
-            // Filter agar benar-benar diawali huruf yang dipilih
             const filtered = results.filter((item) =>
                 item[0].toLowerCase().startsWith(huruf.toLowerCase())
             );
@@ -542,7 +536,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             listContainer.innerHTML = filtered
                 .map(([namaPenyakit, kodeICD, infoLinks]) => {
-                    // Ambil link referensi jika tersedia dari API
+                    // Link referensi jika tersedia dari API
                     let linkRef = "#";
                     if (infoLinks) {
                         const firstLink = infoLinks.split(",")[0];
@@ -569,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Hubungkan ke klik menu "Penyakit A-Z" di Navbar
+    // Event listener untuk menu "Penyakit A-Z" di navbar
     document.querySelectorAll("nav a").forEach((link) => {
         if (link.textContent.trim() === "Penyakit A-Z") {
             link.addEventListener("click", (e) => {
@@ -585,7 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     )
                     .join("");
 
-                // Gunakan modal yang sudah ada di script.js
+                // Menampilkan modal dengan daftar penyakit A-Z
                 const modalBox = document.getElementById("modal-box");
                 const modalTitle = document.getElementById("modal-title");
                 const modalBody = document.getElementById("modal-body");
@@ -622,4 +616,24 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
+
+    // Toggle Menu Navigasi Mobile
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const navMenu = document.getElementById("nav-menu");
+    if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener("click", () => {
+            navMenu.classList.toggle("hidden");
+            navMenu.classList.toggle("flex");
+        });
+
+        // Tutup menu otomatis saat salah satu link di HP diklik
+        navMenu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                if (window.innerWidth < 1024) {
+                    navMenu.classList.add("hidden");
+                    navMenu.classList.remove("flex");
+                }
+            });
+        });
+    }
 });

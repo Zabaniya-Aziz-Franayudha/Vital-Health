@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,319 +13,334 @@
             background-color: #F8FAFC;
             color: #0F172A;
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
-<body class="antialiased text-slate-900 bg-slate-50">
-    <!-- Bagian NavBar -->
-    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-2xs antialiased px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex justify-content-around items-center">
-            <a href="#" class="flex items-center gap-3 text-2xl font-extrabold tracking-tight text-slate-900">
-                <span class="w-10 h-10 rounded-xl bg-[#0284C7] text-white flex items-center justify-center shadow-xs">
-                    <i data-lucide="heart-pulse" class="w-6 h-6"></i>
-                </span>
-                <span>Vital<span class="text-[#0284C7]">Health</span></span>
-            </a>
-        </div>
-        <div class="flex justify-content-center items-center space-x-6">
-            <ul class="flex space-x-6 text-sm font-medium">
-                <li><a href="#" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="book-heart" class="w-4 h-4 text-[#0284C7]"></i>Penyakit A-Z</a></li>
-                <li><a href="#dokter" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="calendar-clock" class="w-4 h-4 text-[#0284C7]"></i>Jadwal Dokter</a></li>
-                <li><a href="#panduan-edukasi" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="file-text" class="w-4 h-4 text-[#0284C7]"></i>Panduan Medis</a></li>
-                <li><a href="#faq" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition"><i data-lucide="help-circle" class="w-4 h-4 text-[#0284C7]"></i>FAQ</a></li>
-            </ul>
-            <div class="relative flex items-center">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
-                <input id="search" type="text" placeholder="Cari gejala, dokter, obat..." class="bg-slate-100 text-sm text-slate-700 placeholder-slate-400 border border-transparent rounded-xl py-2.5 pl-10 pr-4 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7] transition">
+<body class="antialiased text-slate-900 bg-slate-50 overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-2xs antialiased px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo Brand -->
+            <div class="flex items-center">
+                <a href="#" class="flex items-center gap-2.5 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+                    <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0284C7] text-white flex items-center justify-center shadow-xs shrink-0">
+                        <i data-lucide="heart-pulse" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </span>
+                    <span>Vital<span class="text-[#0284C7]">Health</span></span>
+                </a>
+            </div>
+
+            <!-- Tombol Hamburger -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+
+            <!-- Menu Navigasi -->
+            <div id="nav-menu" class="hidden lg:flex flex-col lg:flex-row w-full lg:w-auto items-stretch lg:items-center gap-4 lg:gap-6 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
+                <ul class="flex flex-col lg:flex-row gap-3 lg:gap-6 text-sm font-medium">
+                    <li><a href="#" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition py-1"><i data-lucide="book-heart" class="w-4 h-4 text-[#0284C7]"></i>Penyakit A-Z</a></li>
+                    <li><a href="#dokter" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition py-1"><i data-lucide="calendar-clock" class="w-4 h-4 text-[#0284C7]"></i>Jadwal Dokter</a></li>
+                    <li><a href="#panduan-edukasi" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition py-1"><i data-lucide="file-text" class="w-4 h-4 text-[#0284C7]"></i>Panduan Medis</a></li>
+                    <li><a href="#faq" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0284C7] transition py-1"><i data-lucide="help-circle" class="w-4 h-4 text-[#0284C7]"></i>FAQ</a></li>
+                </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Section Hero -->
-    <section id="home" class="bg-gradient-to-b from-white to slate-50 py-16 px-6">
-        <div class="max-w-7xl mx-auto grid grid-cols-2 gap-10 items-center">
-            <div class="space-y-5">
-                <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">Layanan Medis <span class="text-[#0284C7]">Dalam Satu Halaman</span></h1>
-                <p>Temukan informasi medis yang Anda butuhkan hanya dalam satu halaman.</p>
-                <div class="pt-2 flex-wrap gap-3">
-                    <button class="inline-flex items-center gap-2 bg-[#F59E0B] text-white font-semibold px-6 py-3.5 rounded-xl shadow-md shadow-amber-500/20 hover:bg-[#D97706] transition cursor-pointer">
-                        <span>Konsultasi Sekarang</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
-                    </button>
-                    <button class="inline-flex items-center gap-2 bg-white text-slate-800 font-semibold border border-slate-200 shadow-xs px-6 py-3.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
-                        <i data-lucide="activity" class="w-4 h-4"></i>
-                        <span>Kalkulator Kesehatan</span>
+    <!-- HERO SECTION -->
+    <section id="home" class="bg-gradient-to-b from-white to-slate-50 py-10 sm:py-16 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+            <div class="space-y-4 sm:space-y-5 text-center lg:text-left">
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                    Layanan Medis <span class="text-[#0284C7]">Dalam Satu Halaman</span>
+                </h1>
+                <p class="text-slate-500 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Temukan informasi medis yang Anda butuhkan dalam satu tempat.
+                </p>
+                <div class="pt-2 flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
+                    <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#F59E0B] text-white font-semibold px-6 py-3.5 rounded-xl shadow-md shadow-amber-500/20 hover:bg-[#D97706] transition cursor-pointer">
+                        <span>Konsultasi Online</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button> 
+                    <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-slate-800 font-semibold border border-slate-200 shadow-xs px-6 py-3.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
+                        <i data-lucide="activity" class="w-4 h-4 text-[#0284C7]"></i>
+                        <span>Coba Kalkulator Interaktif</span>
                     </button>
                 </div>
             </div>
             <div>
-                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80" alt="Medical Services" class="w-full h-full object-cover rounded-3xl shadow-xl border-4 border-white bg-slate-200">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80" alt="Medical Services" class="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-2xl sm:rounded-3xl shadow-xl border-4 border-white bg-slate-200">
             </div>
         </div>
     </section>
 
     <hr class="border-slate-100">
 
-    <!-- Section Kalkulator Kesehatan -->
-     <section id="kalkulator" class="py-20 bg-white border-t border-slate-100">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-block bg-sky-50 text-[#0284C7] text-[11px] font-bold tracking-wider uppercase px-4 py-1.5 rounded-full border border-sky-100 mb-3">
-                    ALAT UKUR KESEHATAN INTERAKTIF
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-                    Pantau Indikator Vital Tubuh Anda
-                </h2>
-                <p class="text-slate-500 text-sm sm:text-base">
-                    Gunakan kalkulator berbasis formula klinis untuk mengetahui indeks massa tubuh, kebutuhan kalori harian, dan kecukupan hidrasi secara instan.
-                </p>
+    <!-- SECTION KALKULATOR -->
+    <section id="kalkulator" class="scroll-mt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 bg-white border-t border-slate-100">
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <span class="inline-block bg-sky-50 text-[#0284C7] text-[11px] font-bold tracking-wider uppercase px-4 py-1.5 rounded-full border border-sky-100 mb-3">
+                ALAT UKUR KESEHATAN INTERAKTIF
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                Pantau Indikator Vital Tubuh Anda
+            </h2>
+            <p class="text-slate-500 text-sm sm:text-base">
+                Gunakan kalkulator berbasis formula klinis untuk mengetahui indeks massa tubuh, kebutuhan kalori harian, dan kecukupan hidrasi secara instan.
+            </p>
+        </div>
+
+        <!-- Tabs Switcher -->
+        <div class="flex justify-center mb-8 sm:mb-10">
+            <div class="grid grid-cols-1 sm:inline-flex w-full sm:w-auto bg-slate-100 p-1.5 rounded-2xl border border-slate-200/70 gap-1.5 sm:gap-1">
+                <button type="button" data-tab="bmi" class="calc-tab active inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+                    <i data-lucide="scale" class="w-4 h-4 text-[#0284C7]"></i>
+                    <span>Kalkulator BMI</span>
+                </button>
+                <button type="button" data-tab="kalori" class="calc-tab inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+                    <span>Estimasi Kalori</span>
+                </button>
+                <button type="button" data-tab="asupan-air" class="calc-tab inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    <i data-lucide="droplets" class="w-4 h-4 text-cyan-500"></i>
+                    <span>Asupan Air</span>
+                </button>
             </div>
+        </div>
 
-            <!-- Tabs Switcher -->
-            <div class="flex justify-center mb-10">
-                <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200/70 gap-1">
-                    <button type="button" data-tab="bmi" class="calc-tab active inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-900 shadow-xs transition">
-                        <i data-lucide="scale" class="w-4 h-4 text-[#0284C7]"></i>
-                        <span>Kalkulator BMI</span>
-                    </button>
-                    <button type="button" data-tab="kalori" class="calc-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-                        <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
-                        <span>Estimasi Kalori</span>
-                    </button>
-                    <button type="button" data-tab="asupan-air" class="calc-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition">
-                        <i data-lucide="droplets" class="w-4 h-4 text-cyan-500"></i>
-                        <span>Asupan Air</span>
-                    </button>
-                </div>
-            </div>
+        <!-- PANEL KALKULATOR -->
+        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 shadow-sm">
+            <!-- BMI -->
+            <div id="bmi" class="calc-panel grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <!-- Sisi Kiri -->
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Kalkulator Indeks Massa Tubuh (BMI)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Metode skrining awal standar WHO untuk menentukan status berat badan sehat.</p>
+                    </div>
 
-            <!-- Main Calculator Card -->
-            <div class="bg-slate-50/70 border border-slate-200/80 rounded-3xl p-6 sm:p-10 shadow-sm">
-                <!-- TAB 1: BMI -->
-                <div id="bmi" class="calc-panel grid lg:grid-cols-12 gap-8 items-start">
-                    <!-- Left Form -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900">Kalkulator Indeks Massa Tubuh (BMI)</h3>
-                            <p class="text-sm text-slate-500 mt-1">Metode skrining awal standar WHO untuk menentukan status berat badan sehat.</p>
+                    <div>
+                        <label class="block text-xs font-bold tracking-wider text-slate-500 uppercase mb-2.5">JENIS KELAMIN</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" class="gender-btn bg-[#0284C7] text-white text-sm font-semibold py-3 rounded-xl shadow-xs transition cursor-pointer">Pria</button>
+                            <button type="button" class="gender-btn bg-white text-slate-700 border border-slate-200 text-sm font-semibold py-3 rounded-xl hover:bg-slate-50 transition cursor-pointer">Wanita</button>
                         </div>
+                    </div>
 
-                        <div>
-                            <label class="block text-xs font-bold tracking-wider text-slate-500 uppercase mb-2.5">JENIS KELAMIN</label>
-                            <div class="grid grid-cols-2 gap-3">
-                                <button type="button" class="gender-btn bg-[#0284C7] text-white font-semibold py-3 rounded-xl shadow-xs transition">Pria</button>
-                                <button type="button" class="gender-btn bg-white text-slate-700 border border-slate-200 font-semibold py-3 rounded-xl hover:bg-slate-50 transition">Wanita</button>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                            <div class="flex justify-between items-center mb-3">
+                                <label for="bmi-height" class="text-xs font-bold text-slate-700">Tinggi Badan</label>
+                                <span class="text-base font-extrabold text-[#0284C7]"><span id="height-val">170</span> cm</span>
                             </div>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
-                                <div class="flex justify-between items-center mb-3">
-                                    <label for="bmi-height" class="text-xs font-bold text-slate-700">Tinggi Badan</label>
-                                    <span class="text-base font-extrabold text-[#0284C7]"><span id="height-val">170</span> cm</span>
-                                </div>
-                                <input type="range" id="bmi-height" min="120" max="220" value="170" class="w-full">
-                                <div class="flex justify-between text-[11px] text-slate-400 mt-2">
-                                    <span>120 cm</span>
-                                    <span>220 cm</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
-                                <div class="flex justify-between items-center mb-3">
-                                    <label for="bmi-weight" class="text-xs font-bold text-slate-700">Berat Badan</label>
-                                    <span class="text-base font-extrabold text-[#0284C7]"><span id="weight-val">65</span> kg</span>
-                                </div>
-                                <input type="range" id="bmi-weight" min="30" max="160" value="65" class="w-full">
-                                <div class="flex justify-between text-[11px] text-slate-400 mt-2">
-                                    <span>30 kg</span>
-                                    <span>160 kg</span>
-                                </div>
+                            <input type="range" id="bmi-height" min="120" max="220" value="170" class="w-full accent-[#0284C7] cursor-pointer">
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-2">
+                                <span>120 cm</span>
+                                <span>220 cm</span>
                             </div>
                         </div>
 
                         <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
                             <div class="flex justify-between items-center mb-3">
-                                <label for="bmi-age" class="text-xs font-bold text-slate-700">Usia Anda</label>
-                                <span class="text-base font-extrabold text-[#0284C7]"><span id="age-val">24</span> Tahun</span>
+                                <label for="bmi-weight" class="text-xs font-bold text-slate-700">Berat Badan</label>
+                                <span class="text-base font-extrabold text-[#0284C7]"><span id="weight-val">65</span> kg</span>
                             </div>
-                            <input type="range" id="bmi-age" min="15" max="90" value="24" class="w-full">
+                            <input type="range" id="bmi-weight" min="30" max="160" value="65" class="w-full accent-[#0284C7] cursor-pointer">
                             <div class="flex justify-between text-[11px] text-slate-400 mt-2">
-                                <span>15 thn</span>
-                                <span>90 thn</span>
+                                <span>30 kg</span>
+                                <span>160 kg</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Result -->
-                    <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                            <span class="text-xs font-bold tracking-wider text-slate-400 uppercase">HASIL ANALISIS BMI</span>
-                            <span id="bmi-badge" class="bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full">Optimal</span>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                        <div class="flex justify-between items-center mb-3">
+                            <label for="bmi-age" class="text-xs font-bold text-slate-700">Usia Anda</label>
+                            <span class="text-base font-extrabold text-[#0284C7]"><span id="age-val">24</span> Tahun</span>
                         </div>
-
-                        <div class="text-center py-2">
-                            <div id="bmi-score" class="text-5xl font-extrabold text-slate-900">22.5</div>
-                            <div id="bmi-status" class="text-sm font-bold text-emerald-600 mt-1">Berat Badan Normal / Ideal</div>
-                        </div>
-
-                        <!-- Color Bar Indicator -->
-                        <div>
-                            <div class="h-2.5 w-full rounded-full overflow-hidden flex">
-                                <div class="w-1/4 bg-amber-400"></div>
-                                <div class="w-1/4 bg-emerald-500"></div>
-                                <div class="w-1/4 bg-orange-400"></div>
-                                <div class="w-1/4 bg-rose-500"></div>
-                            </div>
-                            <div class="flex justify-between text-[10px] font-medium text-slate-400 mt-1.5">
-                                <span>&lt; 18.5</span>
-                                <span>18.5 - 22.9</span>
-                                <span>23 - 27.4</span>
-                                <span>&ge; 27.5</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-4">
-                            <div class="text-xs text-slate-600">Rentang Berat Badan Ideal untuk Tinggi <strong id="ideal-height-text">170 cm</strong>:</div>
-                            <div id="ideal-weight-range" class="text-base font-extrabold text-[#0284C7] mt-1">53.5 kg – 66.2 kg</div>
-                        </div>
-
-                        <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-4 flex items-start gap-3">
-                            <i data-lucide="info" class="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5"></i>
-                            <div class="text-xs text-slate-600 leading-relaxed">
-                                <strong class="text-slate-900 block mb-0.5">Rekomendasi Medis</strong>
-                                Komposisi tubuh Anda berada dalam rentang kesehatan ideal. Pertahankan pola makan bergizi seimbang dan aktivitas fisik rutin.
-                            </div>
+                        <input type="range" id="bmi-age" min="15" max="90" value="24" class="w-full accent-[#0284C7] cursor-pointer">
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-2">
+                            <span>15 thn</span>
+                            <span>90 thn</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- TAB 2: KALORI (Tersembunyi default, muncul saat tab diklik) -->
-                <div id="kalori" class="calc-panel hidden grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-4">
-                        <h3 class="text-xl font-bold text-slate-900">Kalkulator Estimasi Kalori (TDEE)</h3>
-                        <p class="text-sm text-slate-500">Hitung kebutuhan energi harian Anda berdasarkan formula Harris-Benedict.</p>
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Jenis Kelamin</label>
-                                <select id="gender" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
-                                    <option value="male">Laki-laki</option>
-                                    <option value="female">Perempuan</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Usia (Tahun)</label>
-                                <input type="number" id="age" value="25" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Berat Badan (kg)</label>
-                                <input type="number" id="weight" value="65" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Tinggi Badan (cm)</label>
-                                <input type="number" id="height" value="170" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
-                            </div>
+                <!-- Sisi Kanan -->
+                <div class="lg:col-span-5 bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-5 sm:space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <span class="text-xs font-bold tracking-wider text-slate-400 uppercase">HASIL ANALISIS BMI</span>
+                        <span id="bmi-badge" class="bg-emerald-50 text-emerald-600 text-xs font-bold px-3 py-1 rounded-full">Optimal</span>
+                    </div>
+
+                    <div class="text-center py-2">
+                        <div id="bmi-score" class="text-4xl sm:text-5xl font-extrabold text-slate-900">22.5</div>
+                        <div id="bmi-status" class="text-sm font-bold text-emerald-600 mt-1">Berat Badan Normal / Ideal</div>
+                    </div>
+
+                    <div>
+                        <div class="h-2.5 w-full rounded-full overflow-hidden flex">
+                            <div class="w-1/4 bg-amber-400"></div>
+                            <div class="w-1/4 bg-emerald-500"></div>
+                            <div class="w-1/4 bg-orange-400"></div>
+                            <div class="w-1/4 bg-rose-500"></div>
                         </div>
+                        <div class="flex justify-between text-[10px] font-medium text-slate-400 mt-1.5">
+                            <span>&lt; 18.5</span>
+                            <span>18.5 - 22.9</span>
+                            <span>23 - 27.4</span>
+                            <span>&ge; 27.5</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-4">
+                        <div class="text-xs text-slate-600">Rentang Berat Badan Ideal untuk Tinggi <strong id="ideal-height-text">170 cm</strong>:</div>
+                        <div id="ideal-weight-range" class="text-base font-extrabold text-[#0284C7] mt-1">53.5 kg – 66.2 kg</div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200/70 rounded-xl p-4 flex items-start gap-3">
+                        <i data-lucide="info" class="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5"></i>
+                        <div class="text-xs text-slate-600 leading-relaxed">
+                            <strong class="text-slate-900 block mb-0.5">Rekomendasi Medis</strong>
+                            Komposisi tubuh Anda berada dalam rentang kesehatan ideal. Pertahankan pola makan bergizi seimbang dan aktivitas fisik rutin.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KALORI -->
+            <div id="kalori" class="calc-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">Kalkulator Estimasi Kalori (TDEE)</h3>
+                    <p class="text-xs sm:text-sm text-slate-500">Hitung kebutuhan energi harian Anda berdasarkan formula Harris-Benedict.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1.5">Tingkat Aktivitas</label>
-                            <select id="activity" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
-                                <option value="sedentary">Sedentary (Jarang Berolahraga)</option>
-                                <option value="light">Ringan (Olahraga Ringan 1-3 Hari/Minggu)</option>
-                                <option value="moderate" selected>Sedang (Olahraga Sedang 3-5 Hari/Minggu)</option>
-                                <option value="active">Aktif (Olahraga Berat 6-7 Hari/Minggu)</option>
-                                <option value="very_active">Sangat Aktif (Pekerjaan Fisik / Atlet)</option>
+                            <label class="block text-xs font-bold text-slate-600 mb-1.5">Jenis Kelamin</label>
+                            <select id="gender" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
+                                <option value="male">Laki-laki</option>
+                                <option value="female">Perempuan</option>
                             </select>
                         </div>
-                        <div class="grid sm:grid-cols-3 gap-2.5 pt-2">
-                            <button type="button" class="bg-white border border-slate-200 hover:border-sky-400 text-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition">Menurunkan Berat</button>
-                            <button type="button" class="bg-[#0284C7] text-white text-xs font-bold py-3 px-3 rounded-xl shadow-xs transition">Mempertahankan Berat</button>
-                            <button type="button" class="bg-white border border-slate-200 hover:border-sky-400 text-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition">Meningkatkan Berat</button>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-5 bg-white p-7 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-4">
-                        <span class="text-xs font-bold tracking-wider text-slate-400 uppercase block">KEBUTUHAN KALORI HARIAN</span>
-                        <div class="text-4xl font-extrabold text-[#0284C7]">2.450 <span class="text-base font-semibold text-slate-500">kkal/hari</span></div>
-                        <p class="text-xs text-slate-500 leading-relaxed">Estimasi energi harian untuk mempertahankan berat badan ideal berdasarkan tingkat aktivitas Anda.</p>
-                    </div>
-                </div>
-
-                <!-- TAB 3: ASUPAN AIR (Tersembunyi default, muncul saat tab diklik) -->
-                <div id="asupan-air" class="calc-panel hidden grid lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7 space-y-5">
-                        <h3 class="text-xl font-bold text-slate-900">Kebutuhan Asupan Air Harian</h3>
-                        <p class="text-sm text-slate-500">Hitung kebutuhan hidrasi harian berdasarkan berat badan dan durasi aktivitas.</p>
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
-                            <div class="flex justify-between text-xs font-bold mb-2">
-                                <span>Berat Badan (kg)</span>
-                                <span class="text-[#0284C7]">65 kg</span>
-                            </div>
-                            <input type="range" min="30" max="200" value="65" class="w-full">
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
-                            <div class="flex justify-between text-xs font-bold mb-2">
-                                <span>Durasi Aktivitas Fisik (Menit)</span>
-                                <span class="text-[#0284C7]">30 Menit</span>
-                            </div>
-                            <input type="range" min="0" max="120" value="30" class="w-full">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1.5">Usia (Tahun)</label>
+                            <input type="number" id="age" value="25" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Kondisi Cuaca / Ruangan</label>
-                            <div class="grid grid-cols-3 gap-3">
-                                <button type="button" class="bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl">Dingin</button>
-                                <button type="button" class="bg-[#0284C7] text-white text-xs font-bold py-2.5 rounded-xl">Normal</button>
-                                <button type="button" class="bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl">Panas</button>
-                            </div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1.5">Berat Badan (kg)</label>
+                            <input type="number" id="weight" value="65" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1.5">Tinggi Badan (cm)</label>
+                            <input type="number" id="height" value="170" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
                         </div>
                     </div>
-                    <div class="lg:col-span-5 bg-white p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-4 text-center">
-                        <span class="text-xs font-bold tracking-wider text-slate-400 uppercase block">TARGET HIDRASI HARIAN</span>
-                        <div class="text-4xl font-extrabold text-cyan-600">2.35 Liter</div>
-                        <p class="text-xs text-slate-500">Setara dengan ±9–10 gelas air mineral (250 ml) per hari.</p>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Tingkat Aktivitas</label>
+                        <select id="activity" class="w-full bg-white border border-slate-200 rounded-xl py-2.5 px-3.5 text-sm outline-none focus:border-sky-400">
+                            <option value="sedentary">Sedentary (Jarang Berolahraga)</option>
+                            <option value="light">Ringan (Olahraga Ringan 1-3 Hari/Minggu)</option>
+                            <option value="moderate" selected>Sedang (Olahraga Sedang 3-5 Hari/Minggu)</option>
+                            <option value="active">Aktif (Olahraga Berat 6-7 Hari/Minggu)</option>
+                            <option value="very_active">Sangat Aktif (Pekerjaan Fisik / Atlet)</option>
+                        </select>
                     </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                        <button type="button" class="bg-white border border-slate-200 hover:border-sky-400 text-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition cursor-pointer">Menurunkan Berat</button>
+                        <button type="button" class="bg-[#0284C7] text-white text-xs font-bold py-3 px-3 rounded-xl shadow-xs transition cursor-pointer">Mempertahankan Berat</button>
+                        <button type="button" class="bg-white border border-slate-200 hover:border-sky-400 text-slate-700 text-xs font-bold py-3 px-3 rounded-xl transition cursor-pointer">Meningkatkan Berat</button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs text-center space-y-4">
+                    <span class="text-xs font-bold tracking-wider text-slate-400 uppercase block">KEBUTUHAN KALORI HARIAN</span>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-[#0284C7]">2.450 <span class="text-base font-semibold text-slate-500">kkal/hari</span></div>
+                    <p class="text-xs text-slate-500 leading-relaxed">Estimasi energi harian untuk mempertahankan berat badan ideal berdasarkan tingkat aktivitas Anda.</p>
+                </div>
+            </div>
+
+            <!-- SECTION ASUPAN AIR -->
+            <div id="asupan-air" class="calc-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <div class="lg:col-span-7 space-y-5">
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-900">Kebutuhan Asupan Air Harian</h3>
+                    <p class="text-xs sm:text-sm text-slate-500">Hitung kebutuhan hidrasi harian berdasarkan berat badan dan durasi aktivitas.</p>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span>Berat Badan (kg)</span>
+                            <span class="text-[#0284C7]">65 kg</span>
+                        </div>
+                        <input type="range" min="30" max="200" value="65" class="w-full accent-[#0284C7] cursor-pointer">
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+                        <div class="flex justify-between text-xs font-bold mb-2">
+                            <span>Durasi Aktivitas Fisik (Menit)</span>
+                            <span class="text-[#0284C7]">30 Menit</span>
+                        </div>
+                        <input type="range" min="0" max="120" value="30" class="w-full accent-[#0284C7] cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Kondisi Cuaca / Ruangan</label>
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                            <button type="button" class="bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl cursor-pointer">Dingin</button>
+                            <button type="button" class="bg-[#0284C7] text-white text-xs font-bold py-2.5 rounded-xl cursor-pointer">Normal</button>
+                            <button type="button" class="bg-white border border-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl cursor-pointer">Panas</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/80 shadow-xs space-y-4 text-center">
+                    <span class="text-xs font-bold tracking-wider text-slate-400 uppercase block">TARGET HIDRASI HARIAN</span>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-cyan-600">2.35 Liter</div>
+                    <p class="text-xs text-slate-500">Setara dengan ±9–10 gelas air mineral (250 ml) per hari.</p>
                 </div>
             </div>
         </div>
-     </section>
+    </section>
 
-     <hr class="border-slate-100">
-
-    <!-- Section Dokter -->
-    <section id="dokter" class="scroll-mt-24 max-w-7xl mx-auto py-16 px-6">
-        <div class="grid grid-cols-2 gap-6 items-end mb-8">
+    <!-- SECTION DOKTER SPESIALIS -->
+    <section id="dokter" class="scroll-mt-24 max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start lg:items-end mb-8">
             <div>
-                <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2 flex items-center gap-2.5">
-                    <i data-lucide="stethoscope" class="w-7 h-7 text-[#0284C7]"></i>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2 flex items-center gap-2.5">
+                    <i data-lucide="stethoscope" class="w-6 h-6 sm:w-7 sm:h-7 text-[#0284C7] shrink-0"></i>
                     <span>Konsultasi Dokter Spesialis Pilihan</span>
                 </h1>
-                <p class="text-slate-500 text-sm">Pilih dokter spesialis yang Anda inginkan, dan lakukan konsultasi online atau reservasi janji temu.</p>
+                <p class="text-slate-500 text-xs sm:text-sm">Pilih dokter spesialis yang Anda inginkan, dan lakukan konsultasi online atau reservasi janji temu.</p>
             </div>
-            <div class="flex justify-end gap-2">
-                <div class="relative w-full max-w-xs flex items-center">
+            <div class="flex w-full lg:justify-end gap-2">
+                <div class="relative flex-1 lg:max-w-xs flex items-center">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none"></i>
                     <input type="text" placeholder="Cari Dokter..." class="w-full bg-white text-sm border border-slate-200 rounded-xl py-2.5 pl-10 pr-4 shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#0284C7]">
                 </div>
-                <button class="inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-xs hover:bg-[#0369A1] transition cursor-pointer">
+                <button class="shrink-0 inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl shadow-xs hover:bg-[#0369A1] transition cursor-pointer">
                     <i data-lucide="search" class="w-4 h-4"></i>
                     <span>Cari</span>
                 </button>
             </div>
         </div>
 
-        <div class="justify-content-center grid auto-cols-max grid-flow-col gap-2.5 overflow-x-auto pb-4 mb-6">
-            <button class="inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs cursor-pointer"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>Semua Spesialis</button>
-            <button class="inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#0284C7]"></i>Dokter Umum &amp; Penyakit Dalam</button>
-            <button class="inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="baby" class="w-3.5 h-3.5 text-pink-500"></i>Spesialis Anak (Pediatri)</button>
-            <button class="inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500"></i>Jantung (Kardiologi)</button>
-            <button class="inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>Kulit &amp; Alergi</button>
-            <button class="inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="brain" class="w-3.5 h-3.5 text-purple-500"></i>Kesehatan Jiwa</button>
-            <button class="inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="apple" class="w-3.5 h-3.5 text-emerald-500"></i>Gizi Klinis</button>
+        <!-- Tombol Filter Spesialis -->
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6">
+            <button class="shrink-0 inline-flex items-center gap-1.5 bg-[#0284C7] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs cursor-pointer"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>Semua Spesialis</button>
+            <button class="shrink-0 inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="stethoscope" class="w-3.5 h-3.5 text-[#0284C7]"></i>Dokter Umum &amp; Penyakit Dalam</button>
+            <button class="shrink-0 inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="baby" class="w-3.5 h-3.5 text-pink-500"></i>Spesialis Anak (Pediatri)</button>
+            <button class="shrink-0 inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500"></i>Jantung (Kardiologi)</button>
+            <button class="shrink-0 inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>Kulit &amp; Alergi</button>
+            <button class="shrink-0 inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="brain" class="w-3.5 h-3.5 text-purple-500"></i>Kesehatan Jiwa</button>
+            <button class="shrink-0 inline-flex items-center gap-1.5 bg-white text-slate-600 border border-slate-200 text-xs font-semibold px-4 py-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer"><i data-lucide="apple" class="w-3.5 h-3.5 text-emerald-500"></i>Gizi Klinis</button>
         </div>
 
-        <div class="grid grid-cols-4 gap-5">
+        <!-- Grid Dokter Spesialis -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             <!-- Dokter 1 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="dr. Budi Santoso, Sp.PD" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80" alt="dr. Budi Santoso, Sp.PD" class="w-full h-48 sm:h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
                     <h2 class="text-base font-bold text-slate-900">dr. Budi Santoso, Sp.PD</h2>
                     <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Penyakit Dalam</p>
                 </div>
@@ -344,7 +359,7 @@
             <!-- Dokter 2 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80" alt="dr. Amanda Sharma, Sp.A" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80" alt="dr. Amanda Sharma, Sp.A" class="w-full h-48 sm:h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
                     <h2 class="text-base font-bold text-slate-900">dr. Amanda Sharma, Sp.A</h2>
                     <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Anak (Pediatri)</p>
                 </div>
@@ -363,7 +378,7 @@
             <!-- Dokter 3 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="dr. Sarah Jenkins, Sp.JP" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="dr. Sarah Jenkins, Sp.JP" class="w-full h-48 sm:h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
                     <h2 class="text-base font-bold text-slate-900">dr. Sarah Jenkins, Sp.JP</h2>
                     <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Jantung (Kardiologi)</p>
                 </div>
@@ -382,7 +397,7 @@
             <!-- Dokter 4 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="dr. Larasati Putri, Sp.KK" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="dr. Larasati Putri, Sp.KK" class="w-full h-48 sm:h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
                     <h2 class="text-base font-bold text-slate-900">dr. Larasati Putri, Sp.KK</h2>
                     <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Kulit &amp; Alergi</p>
                 </div>
@@ -401,7 +416,7 @@
             <!-- Dokter 5 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="dr. Kevin Pratama, Sp.KJ" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" alt="dr. Kevin Pratama, Sp.KJ" class="w-full h-48 sm:h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
                     <h2 class="text-base font-bold text-slate-900">dr. Kevin Pratama, Sp.KJ</h2>
                     <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Kesehatan Jiwa</p>
                 </div>
@@ -420,7 +435,7 @@
             <!-- Dokter 6 -->
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=500&q=80" alt="dr. Nadia Kusuma, Sp.GK" class="w-full h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
+                    <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=500&q=80" alt="dr. Nadia Kusuma, Sp.GK" class="w-full h-48 sm:h-44 object-cover object-top rounded-xl mb-3 bg-slate-100">
                     <h2 class="text-base font-bold text-slate-900">dr. Nadia Kusuma, Sp.GK</h2>
                     <p class="text-xs font-semibold text-[#0284C7] mt-0.5">Spesialis Gizi Klinis</p>
                 </div>
@@ -438,24 +453,23 @@
         </div>
     </section>
 
-    <hr class="border-slate-100">
-
-    <!-- Section Panduan Medis/Kesehatan -->
-    <section id="panduan-edukasi" class="scroll-mt-24 bg-white py-16 px-6 border-t border-slate-100">
-        <div class="max-w-3xl mx-auto text-center mb-12">
+    <!-- SECTION PANDUAN EDUKASI KESEHATAN -->
+    <section id="panduan-edukasi" class="scroll-mt-24 bg-white py-12 sm:py-16 px-4 sm:px-6 border-t border-slate-100">
+        <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
             <span class="inline-flex items-center gap-1.5 bg-sky-50 text-[#0284C7] text-[11px] font-bold tracking-wider uppercase px-3.5 py-1.5 rounded-full border border-sky-100 mb-3">
                 <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                 EDUKASI &amp; PANDUAN MEDIS
             </span>
-            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
                 Pusat Edukasi Kesehatan Terpercaya
             </h2>
-            <p class="text-slate-500 text-sm mt-2">
+            <p class="text-slate-500 text-xs sm:text-sm mt-2">
                 Informasi kesehatan ilmiah berbasis bukti medis yang ditinjau langsung oleh dokter spesialis mitra Vital Health.
             </p>
         </div>
-        <div class="max-w-7xl mx-auto grid grid-cols-3 gap-6">
-            <!-- Kartu 1 -->
+
+        <!-- Grid Panduan Edukasi Kesehatan -->
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-sky-50 text-[#0284C7] flex items-center justify-center mb-3">
@@ -470,7 +484,6 @@
                 </button>
             </div>
 
-            <!-- Kartu 2 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
@@ -485,7 +498,6 @@
                 </button>
             </div>
 
-            <!-- Kartu 3 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
@@ -500,7 +512,6 @@
                 </button>
             </div>
 
-            <!-- Kartu 4 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
@@ -515,7 +526,6 @@
                 </button>
             </div>
 
-            <!-- Kartu 5 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3">
@@ -530,7 +540,6 @@
                 </button>
             </div>
 
-            <!-- Kartu 6 -->
             <div class="bg-slate-50/70 p-6 rounded-2xl border border-slate-200/80 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-3">
@@ -547,76 +556,77 @@
         </div>
     </section>
 
-    <!-- Section Darurat Medis -->
-    <section id="darurat-medis" class="max-w-7xl mx-auto bg-red-50 border border-red-200 p-8 rounded-3xl shadow-xs mt-8">
-        <div class="grid grid-cols-2 items-center gap-6">
-            <div class="space-y-2">
-                <h1 class="text-2xl font-extrabold text-red-950 flex items-center gap-2.5">
-                    <i data-lucide="siren" class="w-7 h-7 text-red-600"></i>
-                    <span>Darurat Medis</span>
-                </h1>
-                <p class="text-sm text-red-800">Jika Anda mengalami kondisi darurat medis, segera hubungi layanan darurat setempat.</p>
-                <div class="pt-2">
-                    <button class="inline-flex items-center gap-2 bg-red-600 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-xs hover:bg-red-700 transition cursor-pointer">
-                        <i data-lucide="phone-call" class="w-4 h-4"></i>
-                        <span>Hubungi Darurat</span>
+    <!-- SECTION DARURAT MEDIS -->
+    <div class="px-4 sm:px-6 mt-8">
+        <section id="darurat-medis" class="max-w-7xl mx-auto bg-rose-50 border border-rose-200 p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-6">
+                <div class="space-y-2">
+                    <h1 class="text-xl sm:text-2xl font-extrabold text-rose-950 flex items-center gap-2.5">
+                        <i data-lucide="siren" class="w-6 h-6 sm:w-7 sm:h-7 text-rose-600 shrink-0"></i>
+                        <span>Darurat Medis</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-rose-800">Jika Anda mengalami kondisi darurat medis, segera hubungi layanan darurat setempat.</p>
+                    <div class="pt-2">
+                        <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-rose-600 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-xs hover:bg-rose-700 transition cursor-pointer">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>Hubungi Darurat</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row md:justify-end gap-3">
+                    <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-rose-700 border border-rose-200 text-sm font-bold px-5 py-3 rounded-xl shadow-2xs hover:bg-rose-100 transition cursor-pointer">
+                        <i data-lucide="ambulance" class="w-4 h-4"></i>
+                        <span>Call Center 119</span>
+                    </button>
+                    <button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-rose-700 border border-rose-200 text-sm font-bold px-5 py-3 rounded-xl shadow-2xs hover:bg-rose-100 transition cursor-pointer">
+                        <i data-lucide="shield-alert" class="w-4 h-4"></i>
+                        <span>Darurat 112</span>
                     </button>
                 </div>
             </div>
-            <div class="flex justify-end gap-3">
-                <button class="inline-flex items-center gap-2 bg-white text-red-700 border border-red-200 text-sm font-bold px-5 py-3 rounded-xl shadow-2xs hover:bg-red-100 transition cursor-pointer">
-                    <i data-lucide="ambulance" class="w-4 h-4"></i>
-                    <span>Call Center 119</span>
-                </button>
-                <button class="inline-flex items-center gap-2 bg-white text-red-700 border border-red-200 text-sm font-bold px-5 py-3 rounded-xl shadow-2xs hover:bg-red-100 transition cursor-pointer">
-                    <i data-lucide="shield-alert" class="w-4 h-4"></i>
-                    <span>Darurat 112</span>
-                </button>
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    <!-- Section FAQ -->
-    <section id="faq" class="max-w-7xl mx-auto py-16 px-6">
-        <div class="justify-content-center">
-            <h1 class="text-3xl font-extrabold text-slate-900 text-center tracking-tight mb-10 flex items-center justify-center gap-2.5">
-                <i data-lucide="help-circle" class="w-7 h-7 text-[#0284C7]"></i>
+    <!-- SECTION FAQ -->
+    <section id="faq" class="scroll-mt-24 max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6">
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 text-center tracking-tight mb-8 sm:mb-10 flex items-center justify-center gap-2.5">
+                <i data-lucide="help-circle" class="w-6 h-6 sm:w-7 sm:h-7 text-[#0284C7] shrink-0"></i>
                 <span>Pertanyaan Yang Sering Diajukan</span>
             </h1>
-            <div class="grid grid-cols-2 gap-5">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Apa itu Vital Health?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Vital Health adalah platform layanan medis yang menyediakan informasi kesehatan, konsultasi dokter, dan kalkulator kesehatan interaktif.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Apa itu Vital Health?</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Vital Health adalah platform layanan medis yang menyediakan informasi kesehatan, konsultasi dokter, dan kalkulator kesehatan interaktif.</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Bagaimana cara menggunakan kalkulator BMI?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Masukkan berat badan dan tinggi badan Anda pada kalkulator BMI untuk menghitung indeks massa tubuh Anda.</p>
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Bagaimana cara menggunakan kalkulator BMI?</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Masukkan berat badan dan tinggi badan Anda pada kalkulator BMI untuk menghitung indeks massa tubuh Anda.</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Apakah konsultasi dokter tersedia secara online?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Ya, Anda dapat melakukan konsultasi dengan dokter spesialis pilihan melalui platform ini.</p>
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Apakah konsultasi dokter tersedia secara online?</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Ya, Anda dapat melakukan konsultasi dengan dokter spesialis pilihan melalui platform ini.</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
-                    <h3 class="text-base font-bold text-slate-900 mb-2">Bagaimana cara menghubungi layanan darurat medis?</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">Anda dapat menghubungi layanan darurat medis melalui tombol "Hubungi Darurat" atau menggunakan nomor darurat setempat.</p>
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Bagaimana cara menghubungi layanan darurat medis?</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Anda dapat menghubungi layanan darurat medis melalui tombol "Hubungi Darurat" atau menggunakan nomor darurat setempat.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Tombol Tanya Dokter -->
-    <div class="fixed bottom-6 right-6 z-50">
-        <button class="inline-flex items-center gap-2.5 bg-[#F59E0B] text-white font-bold text-sm px-5 py-3.5 rounded-full shadow-xl shadow-amber-500/30 hover:bg-[#D97706] transition cursor-pointer">
-            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+    <!-- TOMBOL KONSULTASI -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50">
+        <button class="inline-flex items-center gap-2 sm:gap-2.5 bg-[#F59E0B] text-white font-bold text-xs sm:text-sm px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-xl shadow-amber-500/30 hover:bg-[#D97706] transition cursor-pointer">
+            <i data-lucide="stethoscope" class="w-4 h-4 sm:w-5 sm:h-5"></i>
             <span>Tanya Dokter Cepat</span>
         </button>
     </div>
 
-    <!-- Section Footer -->
+    <!-- SECTION FOOTER -->
     <footer class="bg-[#0B1324] text-slate-300 pt-16 pb-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
-                <!-- Col 1 -->
                 <div class="md:col-span-5 space-y-5">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-[#0284C7] flex items-center justify-center text-white">
@@ -635,7 +645,6 @@
                     </p>
                 </div>
 
-                <!-- Col 2 -->
                 <div class="md:col-span-3 space-y-3">
                     <h4 class="text-xs font-bold tracking-wider text-white uppercase mb-4">NAVIGASI HALAMAN</h4>
                     <ul class="space-y-2.5 text-sm text-slate-400">
@@ -648,7 +657,6 @@
                     </ul>
                 </div>
 
-                <!-- Col 3 -->
                 <div class="md:col-span-4 space-y-4">
                     <h4 class="text-xs font-bold tracking-wider text-white uppercase">STANDAR &amp; KEMITRAAN MEDIS</h4>
                     <p class="text-sm text-slate-400 leading-relaxed">
@@ -676,6 +684,7 @@
             </div>
         </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 </html>
